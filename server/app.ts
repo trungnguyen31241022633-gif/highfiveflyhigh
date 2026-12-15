@@ -10,8 +10,6 @@ import type {
   WasteCategory,
 } from '../src/types.js';
 
-type Proposal = { date: string; text: string };
-
 const REWARDS_CATALOG: RewardCatalogItem[] = [
   {
     id: 'rew-trash-fee',
@@ -794,10 +792,18 @@ app.post('/api/schedule/urgent', async (req, res, next) => {
 });
 
 // B2B / B2G portals (demo access codes)
-let proposalsMemory: Proposal[] = [];
-async function loadProposals(): Promise<Proposal[]> {
-  if (!REDIS_URL || !REDIS_TOKEN) return proposalsMemory;
-  return JSON.parse(((await redis(['GET', 'greentruck:proposals'])) as string) || '[]');
+type Ticket = {
+  id: string; date: string; topic: string; priority: 'normal' | 'urgent'; text: string;
+  status: 'pending' | 'approved' | 'rejected'; reply: string;
+};
+let ticketsMemory: Ticket[] = [];
+async function loadTickets(): Promise<Ticket[]> {
+  if (!REDIS_URL || !REDIS_TOKEN) return ticketsMemory;
+  return JSON.parse(((await redis(['GET', 'greentruck:tickets'])) as string) || '[]');
+}
+async function saveTickets(t: Ticket[]) {
+  ticketsMemory = t;
+  if (REDIS_URL && REDIS_TOKEN) await redis(['SET', 'greentruck:tickets', JSON.stringify(t)]);
 }
 
 function monthKg(h: HouseholdProfile) {
@@ -808,43 +814,68 @@ function monthKg(h: HouseholdProfile) {
 
 // real bookings carry a timestamp in their id; demo rows count as oldest
 const bookedAt = (id: string) => Number(/^sch-(\d{13})$/.exec(id)?.[1] || 0);
+const invoiceOf = (h: HouseholdProfile) => (h.invoiceMonth === todayVN().slice(0, 7) ? h.invoiceStatus || 'unpaid' : 'unpaid');
 
-async function portalData(store: StoreSchema) {
+async function portalData(store: StoreSchema, role: 'B2B' | 'B2G') {
   const month = todayVN().slice(0, 7);
-  const households = Object.values(store.households).map((h) => ({
-    code: h.code,
-    name: h.householdName,
-    district: h.district,
-    kg: monthKg(h),
-    fee: h.monthlyBaseBillUsd,
-    credit: h.monthlyEcoDiscountUsd,
-    due: h.monthlyBaseBillUsd - h.monthlyEcoDiscountUsd,
-    paidAt: h.paidMonth === month ? h.paidAt || '' : '',
+  const hs = Object.values(store.households);
+  const areaMap: Record<string, Record<string, number>> = {};
+  for (const h of hs) {
+    const a = (areaMap[h.district] ||= {});
+    for (const l of h.logs14Days.filter((x) => x.date.startsWith(month)))
+      a[l.selectedCategory] = Number(((a[l.selectedCategory] || 0) + l.weightKg).toFixed(1));
+  }
+  const areas = Object.entries(areaMap).map(([district, byCategory]) => ({
+    district, byCategory,
+    kg: Number(Object.values(byCategory).reduce((x, y) => x + y, 0).toFixed(1)),
   }));
-  const schedule = Object.values(store.households)
-    .flatMap((h) => h.schedule.map((i) => ({ ...i, name: h.householdName, district: h.district })))
-    .sort((a, b) => bookedAt(b.id) - bookedAt(a.id) || b.date.localeCompare(a.date));
-  return { month, households, schedule, proposals: await loadProposals() };
+  const daily = Array.from({ length: 14 }, (_, i) => {
+    const date = addDays(todayVN(), i - 13);
+    const byDistrict: Record<string, number> = {};
+    for (const h of hs)
+      byDistrict[h.district] = Number(((byDistrict[h.district] || 0) + h.logs14Days.filter((l) => l.date === date).reduce((x, l) => x + l.weightKg, 0)).toFixed(1));
+    return { date, byDistrict };
+  });
+  const base = { month, areas, daily, tickets: await loadTickets() };
+  if (role === 'B2G') return base; // government view: waste data only, no cash flow
+  return {
+    ...base,
+    households: hs.map((h) => ({
+      code: h.code, name: h.householdName, district: h.district, kg: monthKg(h),
+      fee: h.monthlyBaseBillUsd, credit: h.monthlyEcoDiscountUsd,
+      due: h.monthlyBaseBillUsd - h.monthlyEcoDiscountUsd,
+      status: invoiceOf(h), paidAt: h.paidAt || '',
+    })),
+    schedule: hs
+      .flatMap((h) => h.schedule.map((i) => ({ ...i, name: h.householdName, district: h.district })))
+      .sort((a, b) => bookedAt(b.id) - bookedAt(a.id) || b.date.localeCompare(a.date)),
+  };
 }
 
 app.post('/api/portal', async (req, res, next) => {
   try {
     const store = res.locals.store as StoreSchema;
-    const { code, action, household, text } = req.body || {};
+    const { code, action, household, status, text, topic, priority, id, reply } = req.body || {};
     if (code !== 'B2B' && code !== 'B2G') return res.status(401).json({ ok: false, message: 'Invalid code.' });
     const h = store.households[household];
-    if (code === 'B2B' && action === 'paid' && h) {
-      const month = todayVN().slice(0, 7);
-      const wasPaid = h.paidMonth === month;
-      h.paidMonth = wasPaid ? '' : month;
-      h.paidAt = wasPaid ? '' : todayVN();
+    if (code === 'B2B' && action === 'invoice' && h && ['unpaid', 'paid', 'invoiced'].includes(status)) {
+      h.invoiceMonth = todayVN().slice(0, 7);
+      h.invoiceStatus = status;
+      h.paidAt = status === 'unpaid' ? '' : h.paidAt || todayVN();
       await saveHousehold(h);
     }
-    if (code === 'B2B' && action === 'propose' && String(text || '').trim()) {
-      proposalsMemory = [{ date: todayVN(), text: String(text).slice(0, 500) }, ...(await loadProposals())].slice(0, 30);
-      if (REDIS_URL && REDIS_TOKEN) await redis(['SET', 'greentruck:proposals', JSON.stringify(proposalsMemory)]);
+    if (code === 'B2B' && action === 'ticket' && String(text || '').trim()) {
+      const t: Ticket = {
+        id: `tk-${Date.now()}`, date: todayVN(), topic: String(topic || 'other'),
+        priority: priority === 'urgent' ? 'urgent' : 'normal', text: String(text).slice(0, 600),
+        status: 'pending', reply: '',
+      };
+      await saveTickets([t, ...(await loadTickets())].slice(0, 50));
     }
-    res.json({ ok: true, data: await portalData(store) });
+    if (code === 'B2G' && action === 'review' && ['approved', 'rejected'].includes(status)) {
+      await saveTickets((await loadTickets()).map((t) => (t.id === id ? { ...t, status, reply: String(reply || '').slice(0, 400) } : t)));
+    }
+    res.json({ ok: true, data: await portalData(store, code) });
   } catch (error) {
     next(error);
   }
