@@ -34,6 +34,7 @@ export interface CollectionScheduleItem {
   timeWindow: string;
   stream: WasteCategory;
   truckUnit: string;
+  urgent?: boolean;
   status: 'Scheduled' | 'Completed' | 'En Route';
   estimatedKg: number;
 }
@@ -90,6 +91,11 @@ export interface HouseholdProfile {
   district: string;
   coordinates?: { lat: number; lng: number } | null;
   greenPoints: number;
+  lastCheckIn?: string;
+  streakMonth?: string;
+  feeCreditVnd?: number;
+  paidMonth?: string;
+  paidAt?: string;
   habitStreakDays: number;
   habitTargetDays: number;
   monthlyBaseBillUsd: number;
