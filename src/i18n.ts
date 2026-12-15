@@ -83,15 +83,15 @@ export const UI_COPY = {
       kicker: 'HighFiveFlyHigh · Smart Urban Recycling Initiative',
       headline: 'Sort Waste Right. Verify with AI. Earn Real Rewards.',
       subtitle:
-        'TruckGreen Platform empowers residential communities to separate waste accurately using instant AI inspection, 14-day household analytics, smart collection truck scheduling, and sustainable partner rewards.',
+        'GreenTruck Platform empowers residential communities to separate waste accurately using instant AI inspection, 14-day household analytics, smart collection truck scheduling, and sustainable partner rewards.',
       feat1Title: 'AI Vision',
       feat1Desc: 'Instant green or red sorting light with re-sort tips',
       feat2Title: '14-Day Log',
       feat2Desc: 'Household accuracy, pickup routes, and monthly bill savings',
-      feat3Title: '21-Day Habit',
+      feat3Title: 'Monthly Habit',
       feat3Desc: 'Green Points for utilities, groceries, and eco-partners',
       loginTitle: 'Green Code Login',
-      loginSubtitle: 'Enter your household Green Code to enter TruckGreen Platform',
+      loginSubtitle: 'Enter your household Green Code to enter GreenTruck Platform',
       codeLabel: 'Household Green Code',
       codePlaceholder: 'e.g. G5Green or GREEN-2026',
       accessDenied: 'Access Denied',
@@ -100,7 +100,7 @@ export const UI_COPY = {
       signInBtn: 'Sign In with Green Code',
       demoTitle: 'Activated Resident Demo Codes',
       supportLine: 'Support: truckgreenhighfive@gmail.com',
-      footerLeft: 'TruckGreen Platform · Powered by Team HighFiveFlyHigh',
+      footerLeft: 'GreenTruck Platform · Powered by Team HighFiveFlyHigh',
       footerRight: 'AI Waste Sorting Verification & Community Eco-Rewards',
       defaultInvalidError:
         'Sorry, your code is incorrect or not yet activated. Please contact the relevant team: truckgreenhighfive@gmail.com for assistance.',
@@ -114,9 +114,9 @@ export const UI_COPY = {
       scanNowBtn: 'Scan Sorted Waste Now',
       pointsLabel: 'Green Points Balance',
       pointsHint: 'Ready for utility & grocery rewards',
-      accLabel: '14-Day Sorting Accuracy',
+      accLabel: 'Pre-sorted correctly',
       accHint: 'Neighborhood avg:',
-      streakLabel: '21-Day Habit Streak',
+      streakLabel: 'Monthly Habit Streak',
       streakHint: 'Active daily consistency',
       billLabel: 'Net Monthly Waste Bill',
       billHintPrefix: 'Saved',
@@ -133,7 +133,7 @@ export const UI_COPY = {
         'Manage collection windows, inspect 2-week sorting history, and compare bills with nearby households.',
       card2Btn: 'View Tracker & Schedule',
       card3Kicker: 'Feature 03 · Rewards & Co-Marketing',
-      card3Title: '21-Day Habit & Eco-Partner Vouchers',
+      card3Title: 'Monthly Habit & Eco-Partner Vouchers',
       card3DescPrefix: 'Redeem',
       card3DescSuffix:
         'Green Points for electricity and water bill rebates, supermarket vouchers, eco-products, and neighborhood challenges.',
@@ -150,7 +150,7 @@ export const UI_COPY = {
       kicker: 'Feature 01 · Instant AI Waste Scanner',
       title: 'AI Waste Scan & Bin Color Guide',
       subtitle:
-        'Take a photo or upload an image of your waste item. TruckGreen AI automatically classifies it and tells you exactly which colored bin compartment to use.',
+        'Take a photo or upload an image of your waste item. GreenTruck AI automatically classifies it and tells you exactly which colored bin compartment to use.',
       uploadTab: 'Upload Photo',
       cameraTab: 'Use Camera',
       uploadHeading: 'Capture or Upload Waste Photo',
@@ -175,7 +175,7 @@ export const UI_COPY = {
       awaitingTitle: 'Ready to Scan Your Waste',
       awaitingDesc:
         'Upload or capture a photo on the left. AI will identify the waste type and show the exact bin color to place it in.',
-      binLegendTitle: 'TruckGreen 3-Color Bin Standard',
+      binLegendTitle: 'GreenTruck 3-Color Bin Standard',
       binBlue: 'Blue Bin · 1. Recyclables (Plastic, Metal, Glass)',
       binGreen: 'Green Bin · 2. Organic / Food Waste',
       binOrange: 'Charcoal-Orange Bin · 3. General Waste',
@@ -195,7 +195,7 @@ export const UI_COPY = {
       title: 'Household Sorting Tracker & Neighborhood Benchmarks',
       subtitle:
         'Rolling 2-week activity retention, smart-truck pickup scheduling, monthly waste fee reductions, and friendly neighborhood comparison.',
-      kpi1: '14-Day Accuracy',
+      kpi1: 'Pre-sorted correctly',
       kpi1Sub: 'Neighborhood avg:',
       kpi2: '2-Week Sorted Volume',
       kpi2SubPrefix: 'Across',
@@ -244,19 +244,19 @@ export const UI_COPY = {
       resResort: 'Re-Sort',
     },
     rewards: {
-      kicker: 'Feature 03 · 21-Day Habit, Green Points & Eco-Partners',
+      kicker: 'Feature 03 · Monthly Habit, Green Points & Eco-Partners',
       title: 'Rewards Marketplace & Community Challenges',
       subtitle:
-        'Build a lasting 21-day sorting habit, earn Green Points based on weight, accuracy, and consistency, and redeem them for utility bill credits and local eco-partner perks.',
-      habitTitle: '21-Day Sustainable Habit Builder',
-      habitDesc: 'It takes 21 consecutive days to turn waste separation into second nature.',
+        'Scan once a day to check in: +10 points (1,000 VND). Redeem points against your trash fee or for vouchers.',
+      habitTitle: 'Monthly Sustainable Habit Builder',
+      habitDesc: 'It takes a full month to turn waste separation into second nature.',
       daysCompleted: 'Days Completed',
       milestoneProgress: 'Milestone Progress',
       balanceLabel: 'Available Balance',
       ptsUnit: 'pts',
       balanceDescPrefix:
-        'Calculated from verified recyclable kg, AI accuracy rate, and active',
-      balanceDescSuffix: '-day streak multiplier.',
+        '10 points = 1,000 VND. One scoring scan per day. Current streak:',
+      balanceDescSuffix: 'days.',
       myVouchers: 'My Redeemed Vouchers',
       noVouchers: 'Redeem any partner offer below to generate your instant voucher code.',
       redeemTitle: 'Redeem Green Points',
@@ -273,7 +273,7 @@ export const UI_COPY = {
       bonusPts: 'bonus pts',
       partnerTitle: 'Co-Marketing & Eco-Partner Network',
       partnerDesc:
-        'TruckGreen partners with responsible supermarkets, municipal utilities, and local green businesses to fund household rewards and promote zero-waste everyday consumption.',
+        'GreenTruck partners with responsible supermarkets, municipal utilities, and local green businesses to fund household rewards and promote zero-waste everyday consumption.',
     },
     about: {
       kicker: 'About Us · Team HighFiveFlyHigh',
@@ -290,7 +290,7 @@ export const UI_COPY = {
       d1Desc:
         'An innovatively transformed garbage collection truck engineered with modular compartments capable of operator-assisted sorting directly along collection routes. Designed to meet strict separation standards required by business clients, municipal partners, and green infrastructure investors.',
       d2Kicker: '02. Digital Product Driver',
-      d2Title: 'TruckGreen Verification & Tracking Platform',
+      d2Title: 'GreenTruck Verification & Tracking Platform',
       d2Desc:
         'A companion digital platform that supports household waste separation at the source, verifies sorting accuracy with AI, tracks waste volume and monthly cost metrics, and sustains long-term behavior through clear visual feedback and meaningful rewards.',
       geoKicker: 'Global Precedent & Local Vietnam Opportunity',
@@ -301,14 +301,14 @@ export const UI_COPY = {
         'HighFiveFlyHigh addresses the key barriers to adoption—capital investment clarity and a phased product rollout—by pairing municipal-ready fleet specifications with this accessible resident platform.',
       partnerTitle: 'Partner & Investment Inquiries',
       partnerDesc:
-        'Interested in piloting TruckGreen in your residential complex, supermarket chain, or municipal district?',
+        'Interested in piloting GreenTruck in your residential complex, supermarket chain, or municipal district?',
       contactBtn: 'Contact HighFiveFlyHigh',
     },
     mascot: {
       name: 'EcoBot-01 · Sorting Truck',
       role: 'Your Green Assistant',
       initialGreeting:
-        "Hello! Welcome to TruckGreen Platform! I'm EcoBot-01, your smart sorting truck assistant. How is everything going with your household waste sorting today?",
+        "Hello! Welcome to GreenTruck Platform! I'm EcoBot-01, your smart sorting truck assistant. How is everything going with your household waste sorting today?",
       authGreetingPrefix: 'Great to see',
       authGreetingSuffix:
         'online! Would you like to scan a waste bin, check your next smart-truck pickup, or explore Green Point rewards?',
@@ -317,7 +317,7 @@ export const UI_COPY = {
       pillName: 'EcoBot-01',
       chatActive: 'Chat active',
       askBtn: 'Ask sorting assistant',
-      quickGuest: ['Going great!', 'What is a Green Code?', 'Tell me about TruckGreen'],
+      quickGuest: ['Going great!', 'What is a Green Code?', 'Tell me about GreenTruck'],
       quickAuth: ['Going great!', 'How do I sort greasy pizza boxes?', 'Check next pickup'],
     },
   },
@@ -335,15 +335,15 @@ export const UI_COPY = {
       kicker: 'HighFiveFlyHigh · Sáng kiến Tái chế Đô thị Thông minh',
       headline: 'Phân loại rác đúng. Xác minh bằng AI. Nhận thưởng xanh.',
       subtitle:
-        'Nền tảng TruckGreen giúp cư dân phân loại rác tại nguồn chính xác với kiểm tra AI tức thì, theo dõi dữ liệu hộ gia đình 14 ngày, đặt lịch xe thu gom thông minh và tích điểm đổi quà bền vững.',
+        'Nền tảng GreenTruck giúp cư dân phân loại rác tại nguồn chính xác với kiểm tra AI tức thì, theo dõi dữ liệu hộ gia đình 14 ngày, đặt lịch xe thu gom thông minh và tích điểm đổi quà bền vững.',
       feat1Title: 'Kiểm tra AI',
       feat1Desc: 'Đèn xanh/đỏ tức thì kèm gợi ý phân loại lại chuẩn xác',
       feat2Title: 'Nhật ký 14 ngày',
       feat2Desc: 'Theo dõi độ chính xác, lịch thu gom và hóa đơn tháng',
-      feat3Title: 'Thói quen 21 ngày',
+      feat3Title: 'Thói quen trong tháng',
       feat3Desc: 'Tích Điểm Xanh đổi giảm giá điện nước, siêu thị & quà xanh',
       loginTitle: 'Đăng nhập Mã code Xanh',
-      loginSubtitle: 'Nhập Mã code Xanh (Green Code) để vào TruckGreen Platform',
+      loginSubtitle: 'Nhập Mã code Xanh (Green Code) để vào GreenTruck Platform',
       codeLabel: 'Mã code Xanh của hộ gia đình',
       codePlaceholder: 'VD: G5Green hoặc GREEN-2026',
       accessDenied: 'Không thể đăng nhập',
@@ -352,7 +352,7 @@ export const UI_COPY = {
       signInBtn: 'Đăng nhập bằng Mã code Xanh',
       demoTitle: 'Mã hộ gia đình dùng thử đã kích hoạt',
       supportLine: 'Hỗ trợ: truckgreenhighfive@gmail.com',
-      footerLeft: 'TruckGreen Platform · Phát triển bởi Team HighFiveFlyHigh',
+      footerLeft: 'GreenTruck Platform · Phát triển bởi Team HighFiveFlyHigh',
       footerRight: 'Xác minh phân loại rác AI & Hệ sinh thái Khen thưởng Xanh',
       defaultInvalidError:
         'Xin lỗi, hiện mã code đã sai hoặc chưa được kích hoạt, vui lòng liên hệ đến các bên liên quan: truckgreenhighfive@gmail.com để được xử lý.',
@@ -366,9 +366,9 @@ export const UI_COPY = {
       scanNowBtn: 'Quét rác phân loại ngay',
       pointsLabel: 'Số dư Điểm Xanh',
       pointsHint: 'Sẵn sàng đổi ưu đãi điện nước & siêu thị',
-      accLabel: 'Độ chính xác 14 ngày',
+      accLabel: 'Tỉ lệ phân loại sẵn đúng',
       accHint: 'Trung bình khu phố:',
-      streakLabel: 'Chuỗi thói quen 21 ngày',
+      streakLabel: 'Chuỗi thói quen trong tháng',
       streakHint: 'Duy trì phân loại đều đặn mỗi ngày',
       billLabel: 'Hóa đơn rác tháng dự kiến',
       billHintPrefix: 'Đã tiết kiệm',
@@ -385,7 +385,7 @@ export const UI_COPY = {
         'Sắp xếp khung giờ thu gom, xem lại lịch sử 2 tuần và so sánh chi phí với các hộ gia đình trong khu phố.',
       card2Btn: 'Xem theo dõi & Lịch gom',
       card3Kicker: 'Tính năng 03 · Khen thưởng & Tiếp thị',
-      card3Title: 'Hành trình 21 ngày & Ưu đãi Đối tác Xanh',
+      card3Title: 'Hành trình trong tháng & Ưu đãi Đối tác Xanh',
       card3DescPrefix: 'Sử dụng',
       card3DescSuffix:
         'Điểm Xanh để đổi giảm giá hóa đơn điện nước, phiếu mua hàng siêu thị, sản phẩm xanh và tham gia thử thách cộng đồng.',
@@ -402,7 +402,7 @@ export const UI_COPY = {
       kicker: 'Tính năng 01 · Quét AI phân loại thông minh',
       title: 'Quét AI phân loại & Chọn màu thùng rác',
       subtitle:
-        'Chỉ cần chụp hoặc tải ảnh rác lên, TruckGreen AI sẽ tự động nhận diện loại rác và hướng dẫn chính xác bạn cần bỏ vào thùng màu nào.',
+        'Chỉ cần chụp hoặc tải ảnh rác lên, GreenTruck AI sẽ tự động nhận diện loại rác và hướng dẫn chính xác bạn cần bỏ vào thùng màu nào.',
       uploadTab: 'Tải ảnh lên',
       cameraTab: 'Dùng Camera',
       uploadHeading: 'Chụp hoặc tải ảnh rác để quét AI',
@@ -427,7 +427,7 @@ export const UI_COPY = {
       awaitingTitle: 'Sẵn sàng quét rác bằng AI',
       awaitingDesc:
         'Tải ảnh hoặc chụp ảnh rác ở bên trái để AI nhận diện loại rác và chỉ dẫn đúng màu thùng cần bỏ vào.',
-      binLegendTitle: 'Quy chuẩn 3 màu thùng TruckGreen',
+      binLegendTitle: 'Quy chuẩn 3 màu thùng GreenTruck',
       binBlue: 'Thùng Xanh dương · 1. Rác tái chế (Nhựa, Kim loại, Thủy tinh)',
       binGreen: 'Thùng Xanh lá · 2. Rác hữu cơ / Thực phẩm',
       binOrange: 'Thùng Xám - Cam · 3. Rác thải thông thường',
@@ -447,7 +447,7 @@ export const UI_COPY = {
       title: 'Theo dõi hiệu quả hộ gia đình & So sánh khu phố',
       subtitle:
         'Lưu giữ hoạt động phân loại trong 2 tuần gần nhất, sắp xếp lịch xe thu gom thông minh, theo dõi hóa đơn hàng tháng và thi đua thân thiện cùng khu dân cư.',
-      kpi1: 'Độ chính xác 14 ngày',
+      kpi1: 'Tỉ lệ phân loại sẵn đúng',
       kpi1Sub: 'TB khu phố:',
       kpi2: 'Lượng rác đã phân loại',
       kpi2SubPrefix: 'Trong',
@@ -496,19 +496,19 @@ export const UI_COPY = {
       resResort: 'Phân loại lại',
     },
     rewards: {
-      kicker: 'Tính năng 03 · Thói quen 21 ngày, Điểm Xanh & Đối tác',
+      kicker: 'Tính năng 03 · Thói quen trong tháng, Điểm Xanh & Đối tác',
       title: 'Hệ thống Khen thưởng & Thử thách Cộng đồng',
       subtitle:
-        'Hình thành thói quen phân loại bền vững sau 21 ngày, tích lũy Điểm Xanh theo khối lượng, độ chính xác và tần suất tham gia để đổi các ưu đãi thiết thực.',
-      habitTitle: 'Hành trình 21 ngày tạo thói quen xanh',
-      habitDesc: 'Cần 21 ngày liên tiếp để biến việc phân loại rác thành thói quen tự nhiên.',
+        'Quét 1 lần mỗi ngày để điểm danh: +10 điểm (1.000đ). Dùng điểm cấn trừ tiền rác hoặc đổi voucher.',
+      habitTitle: 'Hành trình trong tháng tạo thói quen xanh',
+      habitDesc: 'Điểm danh đều mỗi ngày trong tháng để biến việc phân loại rác thành thói quen tự nhiên.',
       daysCompleted: 'Số ngày đạt chuỗi',
-      milestoneProgress: 'Tiến độ mục tiêu 21 ngày',
+      milestoneProgress: 'Tiến độ mục tiêu trong tháng',
       balanceLabel: 'Điểm Xanh hiện có',
       ptsUnit: 'điểm',
       balanceDescPrefix:
-        'Tính từ khối lượng rác tái chế, tỷ lệ phân loại đúng và hệ số thưởng chuỗi',
-      balanceDescSuffix: 'ngày liên tiếp.',
+        '10 điểm = 1.000đ. Mỗi ngày tính điểm 1 lần quét. Chuỗi hiện tại:',
+      balanceDescSuffix: 'ngày.',
       myVouchers: 'Mã ưu đãi đã đổi',
       noVouchers: 'Đổi bất kỳ ưu đãi nào bên dưới để nhận mã voucher sử dụng ngay.',
       redeemTitle: 'Đổi Điểm Xanh lấy quà tặng',
@@ -525,7 +525,7 @@ export const UI_COPY = {
       bonusPts: 'điểm thưởng',
       partnerTitle: 'Hợp tác tiếp thị & Thương hiệu bền vững',
       partnerDesc:
-        'TruckGreen phối hợp cùng hệ thống siêu thị, đơn vị điện nước và các doanh nghiệp địa phương có trách nhiệm với môi trường để tài trợ phần thưởng và lan tỏa tiêu dùng xanh.',
+        'GreenTruck phối hợp cùng hệ thống siêu thị, đơn vị điện nước và các doanh nghiệp địa phương có trách nhiệm với môi trường để tài trợ phần thưởng và lan tỏa tiêu dùng xanh.',
     },
     about: {
       kicker: 'Về chúng tôi · Team HighFiveFlyHigh',
@@ -542,7 +542,7 @@ export const UI_COPY = {
       d1Desc:
         'Chiếc xe thu gom rác được cải tiến sáng tạo với các khoang chứa chuyên biệt, hỗ trợ người vận hành phân loại trực tiếp theo từng nhóm rác ngay trên tuyến thu gom—đáp ứng tiêu chuẩn khắt khe của doanh nghiệp, đô thị và các nhà đầu tư xanh.',
       d2Kicker: '02. Sản phẩm Nền tảng số (Digital Driver)',
-      d2Title: 'Nền tảng TruckGreen Xác minh & Theo dõi',
+      d2Title: 'Nền tảng GreenTruck Xác minh & Theo dõi',
       d2Desc:
         'Hệ thống phần mềm hỗ trợ cư dân phân loại rác tại nguồn, đánh giá và theo dõi lượng rác hiện tại theo thời gian thực, thúc đẩy hành vi phân loại đúng thông qua hướng dẫn trực quan, nhanh chóng và cơ chế khen thưởng.',
       geoKicker: 'Thực tiễn quốc tế & Cơ hội tiên phong tại Việt Nam',
@@ -553,14 +553,14 @@ export const UI_COPY = {
         'HighFiveFlyHigh tập trung giải quyết bài toán đầu tư và lộ trình phát triển sản phẩm rõ ràng nhằm đưa mô hình tái chế hiện đại này vào các khu đô thị Việt Nam.',
       partnerTitle: 'Liên hệ hợp tác & Đầu tư',
       partnerDesc:
-        'Bạn muốn triển khai thí điểm TruckGreen tại khu dân cư, chuỗi siêu thị hoặc địa bàn quận/huyện?',
+        'Bạn muốn triển khai thí điểm GreenTruck tại khu dân cư, chuỗi siêu thị hoặc địa bàn quận/huyện?',
       contactBtn: 'Liên hệ HighFiveFlyHigh',
     },
     mascot: {
       name: 'EcoBot-01 · Xe tải Robot',
       role: 'Trợ lý Sống Xanh của bạn',
       initialGreeting:
-        'Xin chào! Chào mừng bạn đến với TruckGreen Platform! Mình là EcoBot-01, xe tải robot phân loại rác. Tình hình phân loại rác ở nhà bạn hôm nay thế nào rồi?',
+        'Xin chào! Chào mừng bạn đến với GreenTruck Platform! Mình là EcoBot-01, xe tải robot phân loại rác. Tình hình phân loại rác ở nhà bạn hôm nay thế nào rồi?',
       authGreetingPrefix: 'Rất vui được gặp',
       authGreetingSuffix:
         'trực tuyến! Bạn muốn quét kiểm tra rác, xem lịch xe thu gom sắp tới hay đổi Điểm Xanh hôm nay?',
@@ -569,7 +569,7 @@ export const UI_COPY = {
       pillName: 'EcoBot-01',
       chatActive: 'Đang trò chuyện',
       askBtn: 'Hỏi trợ lý phân loại',
-      quickGuest: ['Mọi thứ rất ổn!', 'Mã code Xanh là gì?', 'Giới thiệu TruckGreen'],
+      quickGuest: ['Mọi thứ rất ổn!', 'Mã code Xanh là gì?', 'Giới thiệu GreenTruck'],
       quickAuth: ['Mọi thứ rất ổn!', 'Hộp pizza dính dầu bỏ vào đâu?', 'Xem lịch thu gom tới'],
     },
   },
