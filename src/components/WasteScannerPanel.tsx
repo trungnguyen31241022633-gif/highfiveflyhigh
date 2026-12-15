@@ -374,7 +374,7 @@ export const WasteScannerPanel: React.FC<WasteScannerPanelProps> = ({
               <div className="rounded-xl overflow-hidden border border-slate-200">
                 <img
                   src="/assets/aistudio/image_202680fd.png"
-                  alt="TruckGreen color-coded waste sorting bins and collection compartments"
+                  alt="GreenTruck color-coded waste sorting bins and collection compartments"
                   referrerPolicy="no-referrer"
                   className="w-full h-44 object-cover"
                 />
