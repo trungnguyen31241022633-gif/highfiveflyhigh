@@ -17,32 +17,32 @@ const REWARD_TEXT_VI: Record<
 > = {
   'rew-utility-elec': {
     title: 'Giảm 15% Hóa đơn Tiền điện',
-    discountValue: 'Giảm $12.00 Hóa đơn tháng',
+    discountValue: '10.000đ tiền điện',
     description: 'Khấu trừ trực tiếp vào kỳ thanh toán tiền điện hộ gia đình tiếp theo.',
   },
   'rew-utility-water': {
     title: 'Hoàn 20% Hóa đơn Nước sạch',
-    discountValue: 'Giảm $8.50 Hóa đơn nước',
+    discountValue: '10.000đ tiền nước',
     description: 'Ưu đãi hóa đơn nước định kỳ dành cho hộ phân loại chuẩn trong 14 ngày.',
   },
   'rew-market-coop': {
     title: 'Phiếu mua hàng Siêu thị Không rác thải',
-    discountValue: 'Voucher mua sắm $10.00',
+    discountValue: 'Voucher 20.000đ',
     description: 'Áp dụng tại quầy thanh toán cho nông sản sạch và thực phẩm tái nạp.',
   },
   'rew-market-convenience': {
     title: 'Thẻ ưu đãi Cửa hàng Tiện lợi Xanh',
-    discountValue: 'Voucher tức thì $5.00',
+    discountValue: 'Voucher 15.000đ',
     description: 'Dùng cho bình nước tái sử dụng, đồ ăn nhẹ hữu cơ và nhu yếu phẩm.',
   },
   'rew-eco-compost': {
     title: 'Giảm 40% Thùng ủ phân hữu cơ tại bếp',
-    discountValue: 'Giảm 40% từ đối tác',
+    discountValue: 'Voucher 15.000đ',
     description: 'Thùng ủ rác bếp có bộ lọc than hoạt tính làm từ sợi tre tái chế.',
   },
   'rew-local-cafe': {
     title: 'Thẻ Mang ly cá nhân quán Cà phê Xanh',
-    discountValue: 'Tặng 2 lượt refill + Giảm 25%',
+    discountValue: 'Voucher 15.000đ',
     description: 'Đồng hành cùng các quán cà phê địa phương không ly nhựa dùng một lần.',
   },
 };
@@ -52,10 +52,10 @@ const CHALLENGE_TEXT_VI: Record<
   { title: string; period: string; targetDescription: string }
 > = {
   'chal-21-habit': {
-    title: 'Thử thách 21 ngày Phân loại không lẫn tạp chất',
+    title: 'Thử thách trong tháng Phân loại không lẫn tạp chất',
     period: 'Chiến dịch tháng · 12/2026',
     targetDescription:
-      'Hoàn thành 21 ngày liên tiếp phân loại rác được xác minh đạt chuẩn không lẫn rác sai nhóm.',
+      'Hoàn thành trong tháng liên tiếp phân loại rác được xác minh đạt chuẩn không lẫn rác sai nhóm.',
   },
   'chal-district-battle': {
     title: 'Cúp Tái chế Khu phố Thảo Điền vs. Phú Mỹ Hưng',
@@ -177,7 +177,7 @@ export const RewardsHubPanel: React.FC<RewardsHubPanelProps> = ({
         </div>
       )}
 
-      {/* 21-Day Habit Streak & Points Wallet */}
+      {/* Monthly Habit Streak & Points Wallet */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-7 bg-white/95 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between space-y-4">
           <div className="flex items-start justify-between gap-4">
