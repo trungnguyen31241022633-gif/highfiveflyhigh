@@ -58,7 +58,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
         <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-slate-200 bg-white">
           <img
             src="/assets/aistudio/image_38e571b5.png"
-            alt="TruckGreen Multi-Compartment Smart Sorting Collection Truck"
+            alt="GreenTruck Multi-Compartment Smart Sorting Collection Truck"
             referrerPolicy="no-referrer"
             className="w-full h-full min-h-[260px] object-cover"
           />
