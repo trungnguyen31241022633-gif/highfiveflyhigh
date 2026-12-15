@@ -18,6 +18,7 @@ import { PerformanceTrackerPanel } from './components/PerformanceTrackerPanel';
 import { RewardsHubPanel } from './components/RewardsHubPanel';
 import { AboutUsSection } from './components/AboutUsSection';
 import { RobotTruckMascot } from './components/RobotTruckMascot';
+import { Portals } from './components/Portals';
 import { CATEGORY_LABELS, UI_COPY, type Lang } from './i18n';
 import type { DashboardPayload } from './types';
 
@@ -25,6 +26,10 @@ type ActiveSection = 'overview' | 'scanner' | 'tracker' | 'rewards' | 'about';
 
 const SESSION_KEY = 'truckgreen_active_code';
 const LANG_KEY = 'truckgreen_lang';
+
+const Coin = () => (
+  <span title="+10" className="inline-flex items-center justify-center align-top -mt-1 ml-1 w-4 h-4 rounded-full bg-amber-400 border-2 border-amber-200 text-[8px] font-black text-amber-900">đ</span>
+);
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
@@ -43,8 +48,8 @@ export default function App() {
     if (welcomeBanner) {
       setWelcomeBanner(
         nextLang === 'vi'
-          ? 'Bạn đã đăng nhập thành công, TruckGreen Platform xin chào'
-          : 'You have successfully logged in, TruckGreen Platform welcomes you'
+          ? 'Bạn đã đăng nhập thành công, GreenTruck Platform xin chào'
+          : 'You have successfully logged in, GreenTruck Platform welcomes you'
       );
     }
   };
@@ -145,7 +150,7 @@ export default function App() {
             transition={{ duration: 0.2 }}
             className="min-h-screen flex items-center justify-center text-white text-sm font-medium"
           >
-            {lang === 'vi' ? 'Đang tải TruckGreen Platform...' : 'Loading TruckGreen Platform...'}
+            {lang === 'vi' ? 'Đang tải GreenTruck Platform...' : 'Loading GreenTruck Platform...'}
           </motion.div>
         ) : !dashboard ? (
           showAboutBeforeLogin ? (
@@ -199,7 +204,7 @@ export default function App() {
                   onClick={() => setActiveSection('overview')}
                   className="text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  TruckGreen
+                  GreenTruck
                 </button>
 
                 {/* Zone 2: 5 concise single-line nav links */}
@@ -216,6 +221,7 @@ export default function App() {
                       }`}
                     >
                       {item.label}
+{item.id === 'scanner' && <Coin />}
                     </button>
                   ))}
                 </nav>
@@ -247,6 +253,7 @@ export default function App() {
                     }`}
                   >
                     {item.label}
+{item.id === 'scanner' && <Coin />}
                   </button>
                 ))}
               </div>
@@ -320,7 +327,7 @@ export default function App() {
                             {household.district}
                           </div>
                           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                            {tOverview.welcomeBack} {household.residentName}
+                            {tOverview.welcomeBack} Highfiveflyhigh
                           </h1>
                           <p className="text-sm text-slate-600 max-w-2xl">{tOverview.subtitle}</p>
                         </div>
@@ -358,7 +365,7 @@ export default function App() {
                         <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5">
                           <p className="text-xs text-slate-500">{tOverview.streakLabel}</p>
                           <p className="text-3xl font-extrabold text-slate-900 font-mono tabular-nums mt-1.5">
-                            {household.habitStreakDays} / {household.habitTargetDays}d
+                            {household.habitStreakDays} / {household.habitTargetDays} {lang === 'vi' ? 'ngày' : 'days'}
                           </p>
                           <p className="text-xs text-slate-600 mt-1 flex items-center gap-1">
                             <Flame className="w-3.5 h-3.5 text-emerald-600" />
@@ -369,10 +376,10 @@ export default function App() {
                         <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5">
                           <p className="text-xs text-slate-500">{tOverview.billLabel}</p>
                           <p className="text-3xl font-extrabold text-slate-900 font-mono tabular-nums mt-1.5">
-                            ${netMonthlyBill}
+                            {Number(netMonthlyBill).toLocaleString('vi-VN')}đ
                           </p>
                           <p className="text-xs text-emerald-700 mt-1 tabular-nums">
-                            {tOverview.billHintPrefix} ${household.monthlyEcoDiscountUsd.toFixed(2)}{' '}
+                            {tOverview.billHintPrefix} {household.monthlyEcoDiscountUsd.toLocaleString('vi-VN')}đ{' '}
                             {tOverview.billHintSuffix}
                           </p>
                         </div>
@@ -538,7 +545,7 @@ export default function App() {
             </main>
 
             <footer className="max-w-7xl w-full mx-auto px-4 sm:px-8 pb-8 pt-2 text-xs text-emerald-100/80 flex flex-wrap items-center justify-between gap-2">
-              <span>TruckGreen Platform · Team HighFiveFlyHigh</span>
+              <span>GreenTruck Platform · Team HighFiveFlyHigh</span>
               <span>
                 {lang === 'vi' ? 'Liên hệ:' : 'Contact:'} truckgreenhighfive@gmail.com
               </span>
@@ -546,6 +553,8 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {!dashboard && <Portals />}
 
       {/* Bottom-Left Robot Garbage Truck Mascot */}
       <RobotTruckMascot
