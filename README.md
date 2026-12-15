@@ -1,4 +1,4 @@
-# TruckGreen Platform
+# GreenTruck Platform
 
 Nền tảng phân loại rác, theo dõi 14 ngày và tích điểm đổi quà. Team HighFiveFlyHigh.
 
@@ -18,7 +18,7 @@ Tạo repository trống trên https://github.com/new, sau đó chạy trong th�
 ```bash
 git init
 git add .
-git commit -m "TruckGreen Platform"
+git commit -m "GreenTruck Platform"
 git branch -M main
 git remote add origin https://github.com/TEN-CUA-BAN/truckgreen-platform.git
 git push -u origin main
