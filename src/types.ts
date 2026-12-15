@@ -94,7 +94,8 @@ export interface HouseholdProfile {
   lastCheckIn?: string;
   streakMonth?: string;
   feeCreditVnd?: number;
-  paidMonth?: string;
+  invoiceMonth?: string;
+  invoiceStatus?: string;
   paidAt?: string;
   habitStreakDays: number;
   habitTargetDays: number;
