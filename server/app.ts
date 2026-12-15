@@ -10,14 +10,25 @@ import type {
   WasteCategory,
 } from '../src/types.js';
 
+type Proposal = { date: string; text: string };
+
 const REWARDS_CATALOG: RewardCatalogItem[] = [
+  {
+    id: 'rew-trash-fee',
+    title: 'Cấn trừ tiền rác tháng này · Trash fee credit',
+    partner: 'GreenTruck',
+    category: 'Utility Bill',
+    pointsCost: 50,
+    discountValue: '-5.000đ',
+    description: 'Trừ trực tiếp vào tiền rác tháng này. Deducted from this month’s fee.',
+  },
   {
     id: 'rew-utility-elec',
     title: '15% Electricity Bill Eco-Credit',
     partner: 'EVN Green Grid Partner',
     category: 'Utility Bill',
-    pointsCost: 450,
-    discountValue: '$12.00 Off Monthly Bill',
+    pointsCost: 100,
+    discountValue: '10.000đ tiền điện',
     description: 'Direct credit applied to your upcoming residential electricity statement.',
   },
   {
@@ -25,8 +36,8 @@ const REWARDS_CATALOG: RewardCatalogItem[] = [
     title: '20% Clean Water Utility Rebate',
     partner: 'Sawaco Eco-Municipal',
     category: 'Utility Bill',
-    pointsCost: 350,
-    discountValue: '$8.50 Off Water Bill',
+    pointsCost: 100,
+    discountValue: '10.000đ tiền nước',
     description: 'Automatic municipal water bill reduction for verified 14-day recyclers.',
   },
   {
@@ -34,8 +45,8 @@ const REWARDS_CATALOG: RewardCatalogItem[] = [
     title: 'Zero-Waste Supermarket Voucher',
     partner: 'GreenMart & Co-op',
     category: 'Supermarket',
-    pointsCost: 300,
-    discountValue: '$10.00 Groceries Voucher',
+    pointsCost: 200,
+    discountValue: 'Voucher 20.000đ',
     description: 'Redeemable at checkout for fresh produce and refillable pantry staples.',
   },
   {
@@ -43,8 +54,8 @@ const REWARDS_CATALOG: RewardCatalogItem[] = [
     title: 'Fresh Corner Store Eco Pass',
     partner: 'CircleGreen Express',
     category: 'Supermarket',
-    pointsCost: 180,
-    discountValue: '$5.00 Instant Voucher',
+    pointsCost: 150,
+    discountValue: 'Voucher 15.000đ',
     description: 'Valid on reusable tumblers, organic snacks, and daily essentials.',
   },
   {
@@ -52,8 +63,8 @@ const REWARDS_CATALOG: RewardCatalogItem[] = [
     title: '40% Off Countertop Compost Bin',
     partner: 'BambooCraft Living',
     category: 'Eco Products',
-    pointsCost: 260,
-    discountValue: '40% Partner Discount',
+    pointsCost: 150,
+    discountValue: 'Voucher 15.000đ',
     description: 'Activated carbon-filter kitchen caddy built from recycled bamboo fiber.',
   },
   {
@@ -61,8 +72,8 @@ const REWARDS_CATALOG: RewardCatalogItem[] = [
     title: 'Bring-Your-Cup Roastery Pass',
     partner: 'Canopy Roasters District 2',
     category: 'Local Business',
-    pointsCost: 140,
-    discountValue: '2 Free Refills + 25% Off',
+    pointsCost: 150,
+    discountValue: 'Voucher 15.000đ',
     description: 'Supporting neighborhood zero-cup waste cafés in our partner network.',
   },
 ];
@@ -461,8 +472,32 @@ async function redis(command: string[]): Promise<unknown> {
   return ((await response.json()) as { result: unknown }).result;
 }
 
+const todayVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+const addDays = (d: string, n: number) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+const TRASH_FEE = 80000; // VND per month
+
+// Fee in VND, habit target = number of days in the current month
+function normalize(store: StoreSchema): StoreSchema {
+  const month = todayVN().slice(0, 7);
+  const [y, m] = month.split('-').map(Number);
+  for (const h of Object.values(store.households)) {
+    if (h.streakMonth && h.streakMonth !== month) {
+      h.habitStreakDays = 0;
+      h.feeCreditVnd = 0;
+    }
+    h.streakMonth = month;
+    h.habitTargetDays = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    h.habitStreakDays = Math.min(h.habitStreakDays, Number(todayVN().slice(8)));
+    h.monthlyBaseBillUsd = TRASH_FEE;
+    h.monthlyEcoDiscountUsd = h.feeCreditVnd || 0;
+    h.neighborhoodAvgBillUsd = 72000;
+  }
+  store.peers.forEach((p, i) => (p.monthlyFeeUsd = 62000 + i * 4000));
+  return store;
+}
+
 async function loadStore(): Promise<StoreSchema> {
-  if (!REDIS_URL || !REDIS_TOKEN) return memoryStore;
+  if (!REDIS_URL || !REDIS_TOKEN) return normalize(memoryStore);
 
   const initial = createInitialStore();
   const codes = Object.keys(initial.households);
@@ -471,7 +506,7 @@ async function loadStore(): Promise<StoreSchema> {
     const raw = saved[i];
     if (raw) initial.households[code] = JSON.parse(raw) as HouseholdProfile;
   });
-  return initial;
+  return normalize(initial);
 }
 
 async function saveHousehold(household: HouseholdProfile): Promise<void> {
@@ -481,7 +516,7 @@ async function saveHousehold(household: HouseholdProfile): Promise<void> {
 
 function pruneToTwoWeeks(logs: SortingLogEntry[]): SortingLogEntry[] {
   const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 14);
+  cutoff.setDate(cutoff.getDate() - 31);
   const cutoffStr = cutoff.toISOString().slice(0, 10);
   return logs.filter((entry) => entry.date >= cutoffStr);
 }
@@ -567,8 +602,8 @@ app.post('/api/auth/login', async (req, res, next) => {
       ok: true,
       message:
         lang === 'vi'
-          ? 'Bạn đã đăng nhập thành công, TruckGreen Platform xin chào'
-          : 'You have successfully logged in, TruckGreen Platform welcomes you',
+          ? 'Bạn đã đăng nhập thành công, GreenTruck Platform xin chào'
+          : 'You have successfully logged in, GreenTruck Platform welcomes you',
       data: buildDashboardPayload(store, rawCode),
     });
   } catch (error) {
@@ -647,32 +682,18 @@ app.post('/api/verify-waste', async (req, res, next) => {
           ? Number(userWeightKg.toFixed(2))
           : Number(parsed.estimatedWeightKg.toFixed(2));
 
-      // Points calculation: based on weight, verification accuracy, and 21-day habit streak
-      const streakMultiplier = household.habitStreakDays >= 14 ? 1.25 : 1.1;
-      const basePoints = parsed.isCorrect
-        ? Math.round((25 + finalWeight * 18) * streakMultiplier)
-        : 0;
-
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const alreadyLoggedToday = household.logs14Days.some(
-        (l) => l.date === todayStr && l.isCorrect,
-      );
-      if (parsed.isCorrect && !alreadyLoggedToday) {
-        household.habitStreakDays = Math.min(
-          household.habitTargetDays,
-          household.habitStreakDays + 1,
-        );
-      }
-
-      if (parsed.isCorrect) {
+      // Daily check-in: only the first scan of the day earns 10 points (= 1,000 VND)
+      const todayStr = todayVN();
+      const firstToday = household.lastCheckIn !== todayStr;
+      const basePoints = firstToday ? 10 : 0;
+      if (firstToday) {
+        household.lastCheckIn = todayStr;
         household.greenPoints += basePoints;
-        household.monthlyEcoDiscountUsd = Number(
-          Math.min(
-            household.monthlyBaseBillUsd * 0.65,
-            household.monthlyEcoDiscountUsd + finalWeight * 0.35,
-          ).toFixed(2),
-        );
+        household.habitStreakDays = Math.min(household.habitTargetDays, household.habitStreakDays + 1);
       }
+      parsed.feedback += firstToday
+        ? lang === 'vi' ? ' Điểm danh thành công: +10 điểm (1.000đ).' : ' Checked in: +10 points (1,000 VND).'
+        : lang === 'vi' ? ' Hôm nay bạn đã điểm danh, lần quét này không tính điểm.' : ' Already checked in today, no points for this scan.';
 
       const logEntry: SortingLogEntry = {
         id: `log-${Date.now()}`,
@@ -716,7 +737,7 @@ app.post('/api/schedule', async (req, res, next) => {
   try {
     const store = res.locals.store as StoreSchema;
     const code = typeof req.body?.code === 'string' ? req.body.code.trim().toUpperCase() : '';
-    const date = typeof req.body?.date === 'string' ? req.body.date : '';
+    const date = addDays(todayVN(), 1);
     const timeWindow = typeof req.body?.timeWindow === 'string' ? req.body.timeWindow : '';
     const stream = req.body?.stream as WasteCategory;
     const estimatedKg = Number(req.body?.estimatedKg) || 2.0;
@@ -752,6 +773,78 @@ app.post('/api/schedule', async (req, res, next) => {
     await saveHousehold(store.households[code]);
 
     return res.json({ ok: true, data: buildDashboardPayload(store, code) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/schedule/urgent', async (req, res, next) => {
+  try {
+    const store = res.locals.store as StoreSchema;
+    const code = String(req.body?.code || '').toUpperCase();
+    const item = store.households[code]?.schedule.find((i) => i.id === req.body?.id);
+    if (!item) return res.status(404).json({ ok: false, message: 'Booking not found.' });
+    item.date = todayVN();
+    item.urgent = true;
+    await saveHousehold(store.households[code]);
+    res.json({ ok: true, data: buildDashboardPayload(store, code) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// B2B / B2G portals (demo access codes)
+let proposalsMemory: Proposal[] = [];
+async function loadProposals(): Promise<Proposal[]> {
+  if (!REDIS_URL || !REDIS_TOKEN) return proposalsMemory;
+  return JSON.parse(((await redis(['GET', 'greentruck:proposals'])) as string) || '[]');
+}
+
+function monthKg(h: HouseholdProfile) {
+  const month = todayVN().slice(0, 7);
+  const kg = h.logs14Days.filter((l) => l.date.startsWith(month)).reduce((a, l) => a + l.weightKg, 0);
+  return Number(kg.toFixed(1));
+}
+
+// real bookings carry a timestamp in their id; demo rows count as oldest
+const bookedAt = (id: string) => Number(/^sch-(\d{13})$/.exec(id)?.[1] || 0);
+
+async function portalData(store: StoreSchema) {
+  const month = todayVN().slice(0, 7);
+  const households = Object.values(store.households).map((h) => ({
+    code: h.code,
+    name: h.householdName,
+    district: h.district,
+    kg: monthKg(h),
+    fee: h.monthlyBaseBillUsd,
+    credit: h.monthlyEcoDiscountUsd,
+    due: h.monthlyBaseBillUsd - h.monthlyEcoDiscountUsd,
+    paidAt: h.paidMonth === month ? h.paidAt || '' : '',
+  }));
+  const schedule = Object.values(store.households)
+    .flatMap((h) => h.schedule.map((i) => ({ ...i, name: h.householdName, district: h.district })))
+    .sort((a, b) => bookedAt(b.id) - bookedAt(a.id) || b.date.localeCompare(a.date));
+  return { month, households, schedule, proposals: await loadProposals() };
+}
+
+app.post('/api/portal', async (req, res, next) => {
+  try {
+    const store = res.locals.store as StoreSchema;
+    const { code, action, household, text } = req.body || {};
+    if (code !== 'B2B' && code !== 'B2G') return res.status(401).json({ ok: false, message: 'Invalid code.' });
+    const h = store.households[household];
+    if (code === 'B2B' && action === 'paid' && h) {
+      const month = todayVN().slice(0, 7);
+      const wasPaid = h.paidMonth === month;
+      h.paidMonth = wasPaid ? '' : month;
+      h.paidAt = wasPaid ? '' : todayVN();
+      await saveHousehold(h);
+    }
+    if (code === 'B2B' && action === 'propose' && String(text || '').trim()) {
+      proposalsMemory = [{ date: todayVN(), text: String(text).slice(0, 500) }, ...(await loadProposals())].slice(0, 30);
+      if (REDIS_URL && REDIS_TOKEN) await redis(['SET', 'greentruck:proposals', JSON.stringify(proposalsMemory)]);
+    }
+    res.json({ ok: true, data: await portalData(store) });
   } catch (error) {
     next(error);
   }
@@ -822,11 +915,11 @@ app.post('/api/rewards/redeem', async (req, res, next) => {
       redeemedAt: new Date().toISOString().slice(0, 10),
     });
 
-    if (reward.category === 'Utility Bill') {
-      household.monthlyEcoDiscountUsd = Number(
+    if (reward.id === 'rew-trash-fee') {
+      household.feeCreditVnd = household.monthlyEcoDiscountUsd = Number(
         Math.min(
-          household.monthlyBaseBillUsd * 0.85,
-          household.monthlyEcoDiscountUsd + 4.5,
+          household.monthlyBaseBillUsd,
+          household.monthlyEcoDiscountUsd + reward.pointsCost * 100,
         ).toFixed(2),
       );
     }
@@ -890,7 +983,7 @@ app.post('/api/mascot/ask', (req, res) => {
         'Mã code Xanh dùng để đăng nhập vào hệ thống hộ gia đình! Bạn có thể thử mã G5Green hoặc GREEN-2026, hoặc liên hệ truckgreenhighfive@gmail.com để kích hoạt.';
     } else if (lower.includes('truckgreen') || lower.includes('highfive')) {
       reply =
-        'TruckGreen của team HighFiveFlyHigh kết hợp xe tải thu gom đa ngăn thông minh cùng nền tảng số giúp xác minh phân loại, theo dõi 14 ngày và tích điểm đổi quà xanh.';
+        'GreenTruck của team HighFiveFlyHigh kết hợp xe tải thu gom đa ngăn thông minh cùng nền tảng số giúp xác minh phân loại, theo dõi 14 ngày và tích điểm đổi quà xanh.';
     } else if (lower.includes('hữu cơ') || lower.includes('thực phẩm')) {
       reply =
         'Thức ăn thừa, vỏ trái cây, bã trà/cà phê bỏ vào Rác hữu cơ — nhớ tách riêng khỏi túi nilon nhé!';
@@ -917,7 +1010,7 @@ app.post('/api/mascot/ask', (req, res) => {
     lower.includes('highfive')
   ) {
     reply =
-      'TruckGreen by team HighFiveFlyHigh combines multi-compartment sorting trucks with this resident platform to verify sorting, track 14-day progress, and reward eco-friendly habits.';
+      'GreenTruck by team HighFiveFlyHigh combines multi-compartment sorting trucks with this resident platform to verify sorting, track 14-day progress, and reward eco-friendly habits.';
   } else if (lower.includes('organic') || lower.includes('food')) {
     reply =
       'Food scraps, fruit peels, coffee grounds, and eggshells go into Organic / Food Waste—just keep plastic bags and wrappers out!';
